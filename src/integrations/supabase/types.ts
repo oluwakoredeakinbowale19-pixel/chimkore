@@ -26,6 +26,7 @@ export type Database = {
           is_active: boolean
           name: string
         }
+        ComputedFields: never
         Insert: {
           category?: string
           created_at?: string
@@ -63,6 +64,7 @@ export type Database = {
           requests: string | null
           treats: string[]
         }
+        ComputedFields: never
         Insert: {
           consent: boolean
           created_at?: string
