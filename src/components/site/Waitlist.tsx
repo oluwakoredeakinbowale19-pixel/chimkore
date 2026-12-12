@@ -49,6 +49,7 @@ export function Waitlist() {
       location: "",
       treats: ["Glazed Puff-Puff"],
       requests: "",
+      trap: "",
       consent: false as unknown as true,
     },
   });
@@ -116,6 +117,10 @@ export function Waitlist() {
             </div>
           ) : (
             <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-6">
+              <div className="sr-only" aria-hidden="true">
+                <label htmlFor="website">Leave this field empty</label>
+                <input id="website" tabIndex={-1} autoComplete="off" {...register("trap")} />
+              </div>
               <div className="grid gap-6 md:grid-cols-2">
                 <div>
                   <Label htmlFor="full_name">Full Name</Label>

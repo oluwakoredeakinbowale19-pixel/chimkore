@@ -43,6 +43,7 @@ export const waitlistSchema = z.object({
     .max(500, { message: "Please keep requests under 500 characters" })
     .optional()
     .or(z.literal("")),
+  trap: z.string().trim().max(200).default(""),
   consent: z.literal(true, {
     errorMap: () => ({ message: "Please agree to receive launch updates to join" }),
   }),

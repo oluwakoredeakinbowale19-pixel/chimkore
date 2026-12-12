@@ -37,4 +37,8 @@ describe("waitlist form rules", () => {
     expect(waitlistSchema.safeParse({ ...valid, quantity: "Event/Bulk Order" }).success).toBe(true);
     expect(waitlistSchema.safeParse({ ...valid, quantity: "10 Boxes" }).success).toBe(false);
   });
+
+  it("defaults the hidden notification honeypot to empty", () => {
+    expect(waitlistSchema.parse(valid).trap).toBe("");
+  });
 });

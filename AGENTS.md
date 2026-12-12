@@ -34,6 +34,7 @@ use the editor.
 - Product catalog is read from the `products` table (only `is_active = true`, ordered by `display_order`) via a public server function; toggling rows in the database changes the site without code edits.
 - Product photos live in the `images` text[] column (first entry = cover); entries are Lovable asset URLs, `public/` paths or full URLs, so photos can be swapped from the database. `image_url` is deprecated and only a fallback.
 - Waitlist submissions are validated with the shared zod schema in `src/lib/waitlist.schema.ts` on both client and server, then inserted via a server function using the publishable key (anon insert-only RLS plus DB check constraints).
+- New waitlist rows are saved before a private owner notification is attempted; a hidden honeypot suppresses notification without blocking row storage, and each notification is idempotent by signup ID.
 - The site is one scrolling page (sections anchored by id) because the brief asks for smooth-scroll navigation to the waitlist.
 - Do not register `attachSupabaseAuth` in `src/start.ts` while the site has no sign-in — its browser-side session lookup blanked the page when the browser build lacked backend env vars.
 - The `/planner` outreach page is gated by the server-only `PLANNER_PASSCODE` (checked in the server function on every request) so AI credits can't be spent by public visitors; it calls the AI gateway server-side only.
